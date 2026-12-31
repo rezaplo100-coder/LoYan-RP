@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOYAN RP | HOME</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 15% 15%, #b4eaff88, transparent 38%),
+        radial-gradient(circle at 85% 75%, #62caff66, transparent 40%),
+        linear-gradient(135deg, #123c65, #17618f, #0b3158);
+}
+
+/* برف */
+.snow {
+    position: fixed;
+    top: -15px;
+    color: white;
+    opacity: .75;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* هدر */
+header {
+    width: 92%;
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: #d9f3ff25;
+    border: 1px solid #c5edff66;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 900;
+    color: #b7eaff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #65caff;
+}
+
+.owner {
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 15px #50c5ff;
+    letter-spacing: 1px;
+}
+
+/* کپی آی پی */
+.ip-button {
+    border: 1px solid #c2efff;
+    background: linear-gradient(135deg, #b4eaff, #55bcf5);
+    color: #063052;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.ip-button:hover {
+    transform: translateY(-3px);
+    background: #e0f7ff;
+    box-shadow: 0 0 25px #80d8ff99;
+}
+
+/* محتوای اصلی */
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 85px auto 150px;
+    position: relative;
+    z-index: 2;
+}
+
+/* خوش آمدگویی */
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #c9efff35, #78cfff25);
+    border: 1px solid #d5f3ff70;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 50px #001d3825;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    color: #d0f2ff;
+    font-weight: 900;
+    text-shadow: 0 0 20px #38aaff77;
+    direction: ltr;
+}
+
+.hero p {
+    margin-top: 20px;
+    color: #e6f8ff;
+    font-size: 19px;
+    line-height: 2.3;
+    font-weight: 700;
+}
+
+/* علامت تزئینی */
+.decoration {
+    display: inline-block;
+    color: #b8ecff;
+    font-size: .75em;
+    margin: 0 12px;
+    text-shadow: 0 0 15px #70d3ff;
+}
+
+/* منوی سایت */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 65px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 28px;
+    min-height: 105px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(110deg, #d5f3ff35, #69c6ff30);
+    border: 1px solid #d3f1ff70;
+    backdrop-filter: blur(12px);
+    transition: .3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px) scale(1.01);
+    border-color: #d5f5ff;
+    background: linear-gradient(110deg, #b5eaff70, #55bfff65);
+    box-shadow: 0 12px 35px #7bd5ff44;
+}
+
+/* بخش‌های غیرفعال */
+.menu-item.disabled {
+    cursor: default;
+}
+
+.menu-item.disabled:hover {
+    transform: none;
+    border-color: #d3f1ff70;
+    background: linear-gradient(110deg, #d5f3ff35, #69c6ff30);
+    box-shadow: none;
+}
+
+.menu-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #e0f7ff;
+}
+
+.menu-description {
+    font-size: 14px;
+    color: #e1f5ff;
+    margin-top: 8px;
+}
+
+.soon {
+    color: #ffffff;
+    background: #8bd7ff45;
+    border: 1px solid #c4efff88;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* فضای اسکرول */
+.extra-space {
+    height: 220px;
+}
+
+/* فوتر */
+footer {
+    text-align: center;
+    padding: 40px 15px;
+    color: #e0f6ff;
+    background: #0a294855;
+    border-top: 1px solid #ffffff25;
+    position: relative;
+    z-index: 2;
+}
+
+/* موبایل */
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .container {
+        margin-top: 50px;
+        margin-bottom: 90px;
+    }
+
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .menu-item {
+        padding: 22px 17px;
+    }
+
+    .menu-title {
+        font-size: 19px;
+    }
+
+    .owner {
+        font-size: 16px;
+    }
+
+    .ip-button {
+        width: 100%;
+    }
+
+    .extra-space {
+        height: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LOYAN RP</div>
+    <div class="owner">OWNER: REZAPLO</div>
+    <button class="ip-button" onclick="copyIP()">
+        کپی آی‌پی سرور
+    </button>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>
+            <span class="decoration">✧</span>
+            WELCOME TO LOYAN RP
+            <span class="decoration">✧</span>
+        </h1>
+
+        <p>
+            <span class="decoration">✧</span>
+            به لویان آرپی خوش آمدید
+            <span class="decoration">✧</span>
+        </p>
+    </section>
+
+    <nav class="menu">
+
+        <div class="menu-item disabled">
+            <div>
+                <div class="menu-title">فروشگاه آیتم</div>
+                <div class="menu-description">فروشگاه لویان آرپی</div>
+            </div>
+            <span class="soon">به‌زودی</span>
+        </div>
+
+        <div class="menu-item disabled">
+            <div>
+                <div class="menu-title">مودهای سرور</div>
+                <div class="menu-description">بخش مودهای لویان آرپی</div>
+            </div>
+            <span class="soon">به‌زودی</span>
+        </div>
+
+        <a class="menu-item" href="https://ble.ir/join/94qiJCChAu" target="_blank" rel="noopener noreferrer">
+            <div>
+                <div class="menu-title">پشتیبانی</div>
+                <div class="menu-description">ارتباط با پشتیبانی لویان</div>
+            </div>
+            <span class="decoration">✧</span>
+        </a>
+
+        <div class="menu-item disabled">
+            <div>
+                <div class="menu-title">قوانین سرور</div>
+                <div class="menu-description">قوانین لویان آرپی</div>
+            </div>
+            <span class="soon">به‌زودی</span>
+        </div>
+
+    </nav>
+
+    <div class="extra-space"></div>
+
+</main>
+
+<footer>
+    © 2027 LOYAN RP — ALL RIGHTS RESERVED
+</footer>
+
+<script>
+function copyIP() {
+    const ip = "rezaplo-srv-iranrp1.play.mihancraft.com:25566";
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(ip)
+            .then(() => alert("آی‌پی سرور کپی شد!"))
+            .catch(() => fallbackCopy(ip));
+    } else {
+        fallbackCopy(ip);
+    }
+}
+
+function fallbackCopy(text) {
+    const input = document.createElement("textarea");
+    input.value = text;
+    input.style.position = "fixed";
+    input.style.opacity = "0";
+    document.body.appendChild(input);
+    input.select();
+
+    try {
+        document.execCommand("copy");
+        alert("آی‌پی سرور کپی شد!");
+    } catch (error) {
+        alert("کپی انجام نشد؛ لطفاً دوباره تلاش کن.");
+    }
+
+    input.remove();
+}
+
+/* ساخت برف */
+for (let i = 0; i < 45; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 14) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 10) + "s";
+    snow.style.animationDelay = Math.random() * 8 + "s";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
